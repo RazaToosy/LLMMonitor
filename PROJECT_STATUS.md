@@ -1,5 +1,9 @@
 # LLM Monitor development status
 
+**Handed over after Milestones 0–1.** Open `C:\dev\LLMonitor\LLMMonitor.slnx` in Rider and run `LLMMonitor.App`. [Rider handover](docs/rider-handover.md) covers prerequisites and remaining checks.
+
+Verified private `origin` at https://github.com/RazaToosy/LLMMonitor.git. Local `main` and remote `refs/heads/main` both returned `079769df1da8585835a58331b97b6f0bf0e5dd51` for the reviewed code and tests. The documentation commit follows that source checkpoint. Compare `git rev-parse HEAD` with `git ls-remote origin refs/heads/main` for the current tip.
+
 ## Milestone 0 · plan recorded before implementation
 
 The selected standalone folder is `C:\dev\LLMonitor`. It contained only the canonical v1.3 brief. Neither parent was a Git repository. Initialised `main` with Git 2.56.1 for Windows. No previous history or remotes. SDK 10.0.401, MSBuild 18.9.11 and Windows Desktop 10 x64 available. GitHub CLI and connector both identify RazaToosy.
@@ -19,4 +23,4 @@ Created and verified private origin https://github.com/RazaToosy/LLMMonitor.git 
 - `dotnet restore LLMMonitor.slnx --locked-mode` and `dotnet build LLMMonitor.slnx --no-restore` succeeded with zero build warnings or errors. `dotnet test LLMMonitor.slnx --no-build` passed all 14 Core and 8 UI view-model tests. None skipped.
 - `dotnet run --project src/LLMMonitor.App --no-build` launched and exited cleanly twice. Inspected light via Follow Windows, Dark, the five pages, chart updates, pause/resume, stale and unsupported GPU scenarios and improved accessible names.
 - Pending desktop checks include tray menu and restore, Windows high contrast and system theme changes, DPI, compact layout, RDP and full accessibility. Live hardware and runtime checks remain out of scope.
-- Reviewed source commit, private push and handover pending. Next engineering task is Milestone 2 host memory sampling behind an injectable Windows API wrapper, tested first with synthetic counters.
+- Next engineering task is Milestone 2 host memory sampling behind an injectable Windows API wrapper, tested first with synthetic counters. Keep runtime discovery disabled until explicitly authorised and configured.
