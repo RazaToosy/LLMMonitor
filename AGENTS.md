@@ -15,4 +15,4 @@ dotnet test LLMMonitor.slnx --no-build
 dotnet run --project src/LLMMonitor.App --no-build
 ```
 
-Pin dependencies centrally and commit reviewed lock files. Record decisions, tests, pending checks and the next task at each milestone. Inspect the staged diff before committing. Exclude secrets, private data, weights, generated output, logs and local configuration. Preserve the verified private origin and history. No force-push, public release or collaborators.
+Pin dependencies centrally and commit reviewed lock files. Record decisions, tests, pending checks and the next task at each milestone. The owner made the existing GitHub repository public after the initial private handover. Inspect the staged paths and diff before committing. Exclude secrets, private data, weights, build output, logs and local configuration. Preserve origin and history. No force-push, release or collaborators without explicit approval.

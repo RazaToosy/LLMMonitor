@@ -2,7 +2,9 @@
 
 **Handed over after Milestones 0–1.** Open `C:\dev\LLMonitor\LLMMonitor.slnx` in Rider and run `LLMMonitor.App`. [Rider handover](docs/rider-handover.md) covers prerequisites and remaining checks.
 
-Verified private `origin` at https://github.com/RazaToosy/LLMMonitor.git. Local `main` and remote `refs/heads/main` both returned `079769df1da8585835a58331b97b6f0bf0e5dd51` for the reviewed code and tests. The documentation commit follows that source checkpoint. Compare `git rev-parse HEAD` with `git ls-remote origin refs/heads/main` for the current tip.
+**Public repository** · [RazaToosy/LLMMonitor](https://github.com/RazaToosy/LLMMonitor) on `main`. The owner authorised public visibility after the initial private handover. GitHub confirmed the change. The remote URL and history are unchanged. The original [source checkpoint](https://github.com/RazaToosy/LLMMonitor/commit/079769df1da8585835a58331b97b6f0bf0e5dd51) and [Rider handover](https://github.com/RazaToosy/LLMMonitor/commit/020af7c2c8e9260397ef4370f3e3b466cd2cb1d7) were both verified against the remote.
+
+The public [README](README.md) includes a render of the WPF Overview using the Busy fixture. Locked restore, build and all 22 tests passed again during the documentation update. No application behaviour changed.
 
 ## Milestone 0 · plan recorded before implementation
 

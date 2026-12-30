@@ -10,10 +10,13 @@
 
 | Item | Verified value |
 | --- | --- |
-| Owner and origin | RazaToosy · https://github.com/RazaToosy/LLMMonitor.git · private |
+| Owner and origin | RazaToosy · https://github.com/RazaToosy/LLMMonitor.git · public |
 | Branch | `main` tracking `origin/main` |
 | Reviewed app, specification and tests | `079769df1da8585835a58331b97b6f0bf0e5dd51` |
-| Push check | Local source SHA matched GitHub's main ref. Working tree clean at that checkpoint. This handover follows in a documentation commit. |
+| Initial handover | `020af7c2c8e9260397ef4370f3e3b466cd2cb1d7` |
+| Push check | Local and remote main matched at both checkpoints. |
+
+The owner subsequently requested public access. GitHub confirmed public visibility for this same repository. The private setup described in the original specification is historical. Keep using this checkout. Review future commits for public disclosure and use only synthetic examples in issues, screenshots and documentation.
 
 For the current tip, compare `git rev-parse HEAD` and `git ls-remote origin refs/heads/main`. Run `git status --short --branch` before editing. Preserve any subsequent edits and use the existing solution, Git history and remote.
 
