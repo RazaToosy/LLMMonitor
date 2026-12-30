@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../LLMMonitor.Core/LLMMonitor.Core.csproj" />
+    <ProjectReference Include="../LLMMonitor.Contracts/LLMMonitor.Contracts.csproj" />
+  </ItemGroup>
+</Project>

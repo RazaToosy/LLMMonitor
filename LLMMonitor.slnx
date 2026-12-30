@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/LLMMonitor.Contracts/LLMMonitor.Contracts.csproj" />
+    <Project Path="src/LLMMonitor.Core/LLMMonitor.Core.csproj" />
+    <Project Path="src/LLMMonitor.Simulator/LLMMonitor.Simulator.csproj" />
+    <Project Path="src/LLMMonitor.App/LLMMonitor.App.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/LLMMonitor.Core.Tests/LLMMonitor.Core.Tests.csproj" />
+    <Project Path="tests/LLMMonitor.UI.Tests/LLMMonitor.UI.Tests.csproj" />
+  </Folder>
+</Solution>

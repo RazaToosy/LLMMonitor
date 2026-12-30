@@ -1,0 +1,19 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <SolidColorBrush x:Key="WindowBg" Color="#0D1523"/>
+    <SolidColorBrush x:Key="Nav" Color="#111E30"/>
+    <SolidColorBrush x:Key="Card" Color="#17263B"/>
+    <SolidColorBrush x:Key="Hover" Color="#20354A"/>
+    <SolidColorBrush x:Key="Ink" Color="#EEF4FA"/>
+    <SolidColorBrush x:Key="Muted" Color="#B0C1D2"/>
+    <SolidColorBrush x:Key="BorderBrush" Color="#3B5068"/>
+    <SolidColorBrush x:Key="Accent" Color="#65D6B3"/>
+    <SolidColorBrush x:Key="ButtonFill" Color="#65D6B3"/>
+    <SolidColorBrush x:Key="ButtonInk" Color="#0B2D57"/>
+    <SolidColorBrush x:Key="Mint" Color="#58D3A3"/>
+    <SolidColorBrush x:Key="Success" Color="#88E1B4"/>
+    <SolidColorBrush x:Key="Warning" Color="#F7CC79"/>
+    <SolidColorBrush x:Key="Error" Color="#FFA5B1"/>
+    <SolidColorBrush x:Key="Focus" Color="#8BE7CF"/>
+    <SolidColorBrush x:Key="Second" Color="#A7B6FF"/>
+</ResourceDictionary>

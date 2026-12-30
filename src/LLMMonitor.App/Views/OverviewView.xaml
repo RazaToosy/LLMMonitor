@@ -1,0 +1,109 @@
+<UserControl x:Class="LLMMonitor.App.Views.OverviewView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:ui="clr-namespace:LLMMonitor.App.Controls">
+    <StackPanel>
+        <ItemsControl ItemsSource="{Binding Display.Cards}">
+            <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate><UniformGrid Rows="1" Columns="3"/></ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <Border Style="{StaticResource Panel}" ToolTip="{Binding Hint}">
+                        <StackPanel>
+                            <DockPanel>
+                                <TextBlock Text="{Binding Glyph}" DockPanel.Dock="Right"
+                                           Style="{StaticResource Icon}" Foreground="{DynamicResource Accent}" Margin="0"/>
+                                <TextBlock FontWeight="SemiBold" Text="{Binding Title}"/>
+                            </DockPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,6,0,9">
+                                <TextBlock FontSize="30" FontWeight="SemiBold" Text="{Binding Value}"/>
+                                <TextBlock Style="{StaticResource Caption}" VerticalAlignment="Bottom"
+                                           Margin="7,0,0,5" Text="{Binding Unit}"/>
+                            </StackPanel>
+                            <ProgressBar Height="5" Value="{Binding Fill, Mode=OneWay, TargetNullValue=0}"
+                                         Background="{DynamicResource Hover}" Foreground="{DynamicResource Accent}"
+                                         AutomationProperties.Name="{Binding Title}">
+                                <ProgressBar.Template>
+                                    <ControlTemplate TargetType="ProgressBar">
+                                        <Grid>
+                                            <Border x:Name="PART_Track" CornerRadius="3" Background="{TemplateBinding Background}"/>
+                                            <Border x:Name="PART_Indicator" CornerRadius="3" Background="{TemplateBinding Foreground}"
+                                                    HorizontalAlignment="Left"/>
+                                        </Grid>
+                                        <ControlTemplate.Triggers>
+                                            <DataTrigger Binding="{Binding Fill}" Value="{x:Null}">
+                                                <Setter TargetName="PART_Track" Property="Visibility" Value="Hidden"/>
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding Warning}" Value="True">
+                                                <Setter TargetName="PART_Indicator" Property="Background" Value="{DynamicResource Warning}"/>
+                                            </DataTrigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </ProgressBar.Template>
+                            </ProgressBar>
+                            <TextBlock Text="{Binding Caption}" Margin="0,9,0,0">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock" BasedOn="{StaticResource Caption}">
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding Warning}" Value="True">
+                                                <Setter Property="Foreground" Value="{DynamicResource Warning}"/>
+                                                <Setter Property="FontWeight" Value="SemiBold"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+                        </StackPanel>
+                    </Border>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+        <UniformGrid Rows="1" Columns="2">
+            <Border Style="{StaticResource Panel}">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource Heading}" Text="Processor activity"/>
+                    <StackPanel Orientation="Horizontal" Margin="0,7,0,6">
+                        <Path Stroke="{DynamicResource Accent}" StrokeThickness="3" Data="M0,0 H20" VerticalAlignment="Center"/>
+                        <TextBlock Margin="7,0,24,0" ToolTip="{Binding Display.Cpu.Hint}" FontWeight="SemiBold">
+                            <Run Text="CPU  "/><Run Text="{Binding Display.Cpu.Text, Mode=OneWay}"/><Run Text="%"/>
+                        </TextBlock>
+                        <Path Stroke="{DynamicResource Second}" StrokeThickness="3" Data="M0,0 H20"
+                              VerticalAlignment="Center" StrokeDashArray="2 1"/>
+                        <TextBlock Margin="7,0,0,0" ToolTip="{Binding Display.Gpu.Hint}" FontWeight="SemiBold">
+                            <Run Text="GPU  "/><Run Text="{Binding Display.Gpu.Text, Mode=OneWay}"/><Run Text="%"/>
+                        </TextBlock>
+                    </StackPanel>
+                    <ui:TrendChart Height="159" Series="{Binding Activity}" AutomationProperties.Name="CPU and GPU activity over 60 seconds in per cent"/>
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource Panel}">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource Heading}" Text="Generation rate"/>
+                    <StackPanel Orientation="Horizontal" Margin="0,7,0,6">
+                        <Path Stroke="{DynamicResource Accent}" StrokeThickness="3" Data="M0,0 H20" VerticalAlignment="Center"/>
+                        <TextBlock Margin="7,0,20,0" ToolTip="{Binding Display.Generation.Hint}" FontWeight="SemiBold">
+                            <Run Text="Decode  "/><Run Text="{Binding Display.Generation.Text, Mode=OneWay}"/><Run Text=" tok/s"/>
+                        </TextBlock>
+                        <TextBlock Foreground="{DynamicResource Muted}" ToolTip="{Binding Display.Prefill.Hint}">
+                            <Run Text="Prefill  "/><Run Text="{Binding Display.Prefill.Text, Mode=OneWay}"/><Run Text=" tok/s"/>
+                        </TextBlock>
+                    </StackPanel>
+                    <ui:TrendChart Height="159" Series="{Binding Decode}" AutomationProperties.Name="Sampled output tokens per second over 60 seconds"/>
+                </StackPanel>
+            </Border>
+        </UniformGrid>
+        <Border Style="{StaticResource Panel}">
+            <StackPanel>
+                <DockPanel Margin="0,0,0,12">
+                    <Button DockPanel.Dock="Right" Content="View all slots  →" Command="{Binding ShowSlotsCommand}"
+                            Foreground="{DynamicResource Accent}" Padding="10,4"/>
+                    <TextBlock Style="{StaticResource Heading}" Text="Inference slots"/>
+                </DockPanel>
+                <ui:ReadingsTable Data="{Binding Display.SlotSummary}"/>
+                <TextBlock Style="{StaticResource Caption}" Margin="8,10,0,0"
+                           Text="Counts in tokens per slot   ·   Rates sampled over 1 s   ·   Hover over a value for its source"/>
+            </StackPanel>
+        </Border>
+    </StackPanel>
+</UserControl>
